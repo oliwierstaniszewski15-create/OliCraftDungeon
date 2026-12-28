@@ -1,3 +1,4 @@
+
 name: Build Olicraft Dungeons
 
 on:
@@ -13,17 +14,43 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: temurin
           cache: maven
 
       - name: Build plugin
-        run: mvn clean package
+        run: mvn -f OlicraftDungeons-2.0.0/OlicraftDungeons-2.0.0/pom.xml clean package
+
+      - name: Verify plugin.yml
+        run: |
+          JAR="OlicraftDungeons-2.0.0/OlicraftDungeons-2.0.0/target/olicraft-dungeons-2.0.0.jar"
+
+          if [ ! -f "$JAR" ]; then
+            echo "ERROR: Nie znaleziono pliku JAR!"
+            find . -name "*.jar"
+            exit 1
+          fi
+
+          echo "Sprawdzam zawartość JAR:"
+          jar tf "$JAR"
+
+          jar tf "$JAR" | grep -qx "plugin.yml" || {
+            echo "ERROR: Brakuje plugin.yml!"
+            exit 1
+          }
+
+          jar tf "$JAR" | grep -qx "config.yml" || {
+            echo "ERROR: Brakuje config.yml!"
+            exit 1
+          }
+
+          echo "SUKCES: JAR zawiera wymagane pliki!"
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: OlicraftDungeons
-          path: target/*.jar
+          path: OlicraftDungeons-2.0.0/OlicraftDungeons-2.0.0/target/olicraft-dungeons-2.0.0.jar
+          if-no-files-found: error
