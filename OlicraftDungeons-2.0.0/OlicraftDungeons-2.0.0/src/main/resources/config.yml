@@ -1,0 +1,119 @@
+settings:
+  # Lochy są tworzone jako oddzielne, proceduralnie budowane areny w tym świecie.
+  # Zadbaj o wolny, płaski obszar. Każda instancja zajmuje ok. 45x45 bloków.
+  instance-world: world
+  instance-origin-x: 1000
+  instance-origin-y: 80
+  instance-origin-z: 1000
+  instance-spacing: 80
+  max-instances: 24
+  # Gdzie gracz wraca po zakończeniu/opuszczeniu lochu.
+  exit-world: world
+  exit-x: 0.5
+  exit-y: 80
+  exit-z: 0.5
+  invitation-seconds: 60
+  invasion-extra-percent: 50
+  wave-delay-ticks: 60
+  chest-open-once-per-player: true
+
+tiers:
+  F:
+    cost: {IRON_INGOT: 8}
+    waves: 2
+    mobs-per-wave: 4
+    mob: ZOMBIE
+    boss: HUSK
+    boss-name: "&7Strażnik Lochu F"
+    boss-health: 50
+    chest-count: 3
+    reward:
+      IRON_INGOT: [4, 12]
+      GOLD_INGOT: [1, 4]
+      DIAMOND: [0, 1]
+    boss-reward:
+      DIAMOND: [1, 2]
+      GOLD_INGOT: [4, 10]
+  E:
+    cost: {GOLD_INGOT: 8}
+    waves: 3
+    mobs-per-wave: 5
+    mob: ZOMBIE
+    boss: STRAY
+    boss-name: "&aStrażnik Lochu E"
+    boss-health: 75
+    chest-count: 3
+    reward:
+      GOLD_INGOT: [4, 12]
+      LAPIS_LAZULI: [4, 16]
+      DIAMOND: [0, 2]
+    boss-reward:
+      DIAMOND: [1, 3]
+      EMERALD: [1, 3]
+  B:
+    cost: {DIAMOND: 4}
+    waves: 3
+    mobs-per-wave: 6
+    mob: HUSK
+    boss: PILLAGER
+    boss-name: "&9Strażnik Lochu B"
+    boss-health: 110
+    chest-count: 4
+    reward:
+      DIAMOND: [1, 4]
+      EMERALD: [1, 4]
+      EXPERIENCE_BOTTLE: [2, 8]
+    boss-reward:
+      DIAMOND: [4, 8]
+      EMERALD: [3, 6]
+  A:
+    cost: {DIAMOND: 8}
+    waves: 4
+    mobs-per-wave: 6
+    mob: PILLAGER
+    boss: VINDICATOR
+    boss-name: "&5Strażnik Lochu A"
+    boss-health: 160
+    chest-count: 4
+    reward:
+      DIAMOND: [2, 6]
+      EMERALD: [2, 6]
+      ENCHANTED_GOLDEN_APPLE: [0, 1]
+    boss-reward:
+      DIAMOND: [8, 12]
+      EMERALD: [5, 9]
+      NETHERITE_SCRAP: [1, 2]
+  S:
+    cost: {EMERALD: 4, DIAMOND: 2}
+    waves: 5
+    mobs-per-wave: 7
+    mob: VINDICATOR
+    boss: RAVAGER
+    boss-name: "&6Strażnik Lochu S"
+    boss-health: 260
+    chest-count: 5
+    reward:
+      DIAMOND: [3, 8]
+      EMERALD: [3, 8]
+      NETHERITE_SCRAP: [1, 2]
+    boss-reward:
+      NETHERITE_INGOT: [1, 1]
+      DIAMOND: [10, 16]
+      EMERALD: [8, 12]
+  S+:
+    cost: {DIAMOND: 16}
+    waves: 6
+    mobs-per-wave: 8
+    mob: PIGLIN_BRUTE
+    boss: WARDEN
+    boss-name: "&cWładca Lochu S+"
+    boss-health: 550
+    chest-count: 6
+    reward:
+      DIAMOND: [4, 10]
+      EMERALD: [4, 10]
+      NETHERITE_SCRAP: [1, 3]
+    boss-reward:
+      NETHERITE_INGOT: [2, 3]
+      DIAMOND_BLOCK: [2, 5]
+      ENCHANTED_GOLDEN_APPLE: [1, 2]

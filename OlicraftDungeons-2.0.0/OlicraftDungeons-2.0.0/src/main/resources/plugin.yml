@@ -1,0 +1,14 @@
+name: OlicraftDungeons
+version: 2.0.0
+main: pl.olicraft.dungeons.OlicraftDungeons
+api-version: '1.21'
+author: Olicraft
+description: Prywatne lochy z falami, bossami, skrzyniami, inwazjami PvP i full loot.
+commands:
+  dungeon:
+    description: System lochow Olicraft
+    usage: /dungeon
+    aliases: [dungeons, loch]
+permissions:
+  olicraftdungeons.admin:
+    default: op
